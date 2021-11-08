@@ -20,3 +20,28 @@ Advanced Config
 	- "whitelist" mode of operation allows to have a deterministic fallback cycle, regardless of new skills installed by end users
 	- "blacklist" mode allows users to partially disable skills, in case the intents are useful but the fallback handler is innapropriate
 
+
+mycroft.conf
+
+```
+{
+  "skills": {
+     // fallback skill configuration
+    "fallbacks": {
+        // you can add skill_id: priority to override the developer defined
+        // priority of those skills, this allows customization
+        // of unknown intent handling for default_skills + user preferences
+        "fallback_priorities": {
+           // "skill_id": 10
+        },
+        // fallback skill handling has 3 modes of operations:
+        // - "accept_all"  # default mycroft-core behavior
+        // - "whitelist"  # only call fallback for skills in "fallback_whitelist"
+        // - "blacklist"  # only call fallback for skills NOT in "fallback_blacklist"
+        "fallback_mode": "accept_all",
+        "fallback_whitelist": [],
+        "fallback_blacklist": []
+    }
+  }
+}
+```
